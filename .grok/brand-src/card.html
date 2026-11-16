@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Nirmata Group card</title>
+<style>
+  @font-face {
+    font-family: "LibSerif";
+    src: url("file:///usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "LibSans";
+    src: url("file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "LibSans";
+    src: url("file:///usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #F6F4EF; }
+  .card {
+    width: 1200px;
+    height: 630px;
+    display: grid;
+    grid-template-columns: 612px 6px 1fr;
+    background: #F6F4EF;
+  }
+  .lockup {
+    height: 630px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px 72px 68px 76px;
+  }
+  .mark { width: 92px; height: 86px; display: block; }
+  .name {
+    margin-top: 28px;
+    font-family: "LibSerif", "Liberation Serif", serif;
+    font-weight: 700;
+    font-size: 86px;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    color: #0C2470;
+  }
+  .name .group {
+    display: block;
+    margin-top: 10px;
+    font-size: 72px;
+    letter-spacing: -0.02em;
+  }
+  .rule {
+    width: 112px;
+    height: 4px;
+    margin: 26px 0 22px;
+    background: #C4A035;
+  }
+  .tag {
+    font-family: "LibSans", "Liberation Sans", sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.35;
+    color: #101828;
+    max-width: 460px;
+  }
+  .place {
+    margin-top: 26px;
+    font-family: "LibSans", "Liberation Sans", sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.32em;
+    color: #0C2470;
+  }
+  .spine { background: #C4A035; }
+  .photo {
+    background:
+      linear-gradient(90deg, rgba(12,36,112,0.18), rgba(12,36,112,0) 18%),
+      url("file:///workspace/artifacts/imagine_images/1a5aa903-29d7-48cc-a09b-1c6eee0bea91.jpg")
+      72% center / cover no-repeat;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="lockup">
+      <svg class="mark" viewBox="0 0 38 36" aria-hidden="true">
+        <path fill="#0C2470" d="M0 0 L19 17 L19 36 L0 36 Z"/>
+        <path fill="#D0121A" d="M21 0 L38 0 L38 30 L21 16 Z"/>
+      </svg>
+      <div class="name">Nirmata<span class="group">Group</span></div>
+      <div class="rule"></div>
+      <p class="tag">Engineers & Contractors<br>for Construction & Consultancy</p>
+      <div class="place">BELAGAVI</div>
+    </div>
+    <div class="spine"></div>
+    <div class="photo"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Nirmata Group · Engineers & Contractors",
+      "hasCanvas": false,
+      "bodyTextLen": 5112,
+      "bodyTextHash": "78895b664729a6d1ce1331ffb72972dcc2a36729779a7ff0d5b89780e69dc8a3",
+      "bodyTextPrefix": "Skip to content Nirmata Group Engineers & Contractors About Serv",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Nirmata Group · Engineers & Contractors",
+      "hasCanvas": false,
+      "bodyTextLen": 4970,
+      "bodyTextHash": "e2bf709bafa458877a6cc0e9e57c68fa3b1af87f1af08ddf588136abc271a405",
+      "bodyTextPrefix": "Skip to content Nirmata Group Engineers & Contractors Open menu ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

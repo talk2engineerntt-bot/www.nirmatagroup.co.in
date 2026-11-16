@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<style>
+  body { margin: 0; display: flex; gap: 24px; align-items: flex-end; padding: 24px; background: #888; }
+  .cell { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  img { background: #ccc; image-rendering: pixelated; }
+  .d { background: #111; }
+  .l { background: #fff; }
+  span { font: 12px sans-serif; color: white; }
+</style>
+</head>
+<body>
+  <div class="cell"><img class="l" width="16" height="16" src="file:///workspace/public/favicon.svg"/><span>16 light</span></div>
+  <div class="cell"><img class="d" width="16" height="16" src="file:///workspace/public/favicon.svg"/><span>16 dark</span></div>
+  <div class="cell"><img class="l" width="32" height="32" src="file:///workspace/public/favicon.svg"/><span>32</span></div>
+  <div class="cell"><img class="l" width="64" height="64" src="file:///workspace/public/favicon.svg"/><span>64</span></div>
+  <div class="cell"><img width="180" height="180" src="file:///workspace/public/favicon.svg" style="image-rendering:auto"/><span>180</span></div>
+</body>
+</html>
