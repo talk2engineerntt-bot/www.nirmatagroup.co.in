@@ -1,10 +1,5 @@
 export function Mark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path fill="var(--color-navy)" d="M5.2 5.4 15.4 14.8V26.6H5.2Z" />
-      <path fill="var(--color-mark)" d="M17.3 5.4h9.5v17L17.3 14.2Z" />
-    </svg>
-  );
+  return <img src="/brand/mark.png" alt="" width={36} height={36} decoding="async" className={className} />;
 }
 
 export function Wordmark({ compact = false }: { compact?: boolean }) {
@@ -16,7 +11,7 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
           Nirmata Group
         </span>
         {compact ? null : (
-          <span className="block text-xs font-medium text-muted">
+          <span className="hidden text-xs font-medium text-muted sm:block">
             Engineers, Contractors & Legal Advisors
           </span>
         )}

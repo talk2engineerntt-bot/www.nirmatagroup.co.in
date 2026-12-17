@@ -55,7 +55,13 @@
   }
 
   section[id] {
-    scroll-margin-top: 6.75rem;
+    scroll-margin-top: 8.5rem;
+  }
+
+  @media (min-width: 640px) {
+    section[id] {
+      scroll-margin-top: 6.75rem;
+    }
   }
 }
 

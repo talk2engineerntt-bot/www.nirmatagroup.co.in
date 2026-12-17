@@ -10,11 +10,54 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConstructionRouteImport } from './routes/construction'
+import { Route as EngineeringRouteImport } from './routes/engineering'
+import { Route as InfrasuiteRouteImport } from './routes/infrasuite'
+import { Route as LegalRouteImport } from './routes/legal'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as ApiRadioRouteImport } from './routes/api/radio'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConstructionRoute = ConstructionRouteImport.update({
+  id: '/construction',
+  path: '/construction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EngineeringRoute = EngineeringRouteImport.update({
+  id: '/engineering',
+  path: '/engineering',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfrasuiteRoute = InfrasuiteRouteImport.update({
+  id: '/infrasuite',
+  path: '/infrasuite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiRadioRoute = ApiRadioRouteImport.update({
@@ -22,31 +65,99 @@ const ApiRadioRoute = ApiRadioRouteImport.update({
   path: '/api/radio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/construction': typeof ConstructionRoute
+  '/engineering': typeof EngineeringRoute
+  '/infrasuite': typeof InfrasuiteRoute
+  '/legal': typeof LegalRoute
+  '/login': typeof LoginRoute
+  '/products': typeof ProductsRoute
+  '/tools': typeof ToolsRoute
   '/api/radio': typeof ApiRadioRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/construction': typeof ConstructionRoute
+  '/engineering': typeof EngineeringRoute
+  '/infrasuite': typeof InfrasuiteRoute
+  '/legal': typeof LegalRoute
+  '/login': typeof LoginRoute
+  '/products': typeof ProductsRoute
+  '/tools': typeof ToolsRoute
   '/api/radio': typeof ApiRadioRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/construction': typeof ConstructionRoute
+  '/engineering': typeof EngineeringRoute
+  '/infrasuite': typeof InfrasuiteRoute
+  '/legal': typeof LegalRoute
+  '/login': typeof LoginRoute
+  '/products': typeof ProductsRoute
+  '/tools': typeof ToolsRoute
   '/api/radio': typeof ApiRadioRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/radio'
+  fullPaths:
+    | '/'
+    | '/construction'
+    | '/engineering'
+    | '/infrasuite'
+    | '/legal'
+    | '/login'
+    | '/products'
+    | '/tools'
+    | '/api/radio'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/radio'
-  id: '__root__' | '/' | '/api/radio'
+  to:
+    | '/'
+    | '/construction'
+    | '/engineering'
+    | '/infrasuite'
+    | '/legal'
+    | '/login'
+    | '/products'
+    | '/tools'
+    | '/api/radio'
+    | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/construction'
+    | '/engineering'
+    | '/infrasuite'
+    | '/legal'
+    | '/login'
+    | '/products'
+    | '/tools'
+    | '/api/radio'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConstructionRoute: typeof ConstructionRoute
+  EngineeringRoute: typeof EngineeringRoute
+  InfrasuiteRoute: typeof InfrasuiteRoute
+  LegalRoute: typeof LegalRoute
+  LoginRoute: typeof LoginRoute
+  ProductsRoute: typeof ProductsRoute
+  ToolsRoute: typeof ToolsRoute
   ApiRadioRoute: typeof ApiRadioRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +169,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/construction': {
+      id: '/construction'
+      path: '/construction'
+      fullPath: '/construction'
+      preLoaderRoute: typeof ConstructionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engineering': {
+      id: '/engineering'
+      path: '/engineering'
+      fullPath: '/engineering'
+      preLoaderRoute: typeof EngineeringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/infrasuite': {
+      id: '/infrasuite'
+      path: '/infrasuite'
+      fullPath: '/infrasuite'
+      preLoaderRoute: typeof InfrasuiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/radio': {
       id: '/api/radio'
       path: '/api/radio'
@@ -65,12 +225,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiRadioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConstructionRoute: ConstructionRoute,
+  EngineeringRoute: EngineeringRoute,
+  InfrasuiteRoute: InfrasuiteRoute,
+  LegalRoute: LegalRoute,
+  LoginRoute: LoginRoute,
+  ProductsRoute: ProductsRoute,
+  ToolsRoute: ToolsRoute,
   ApiRadioRoute: ApiRadioRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

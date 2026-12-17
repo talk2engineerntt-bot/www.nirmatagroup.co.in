@@ -9,6 +9,11 @@ import {
 } from "lucide-react";
 import Hls from "hls.js";
 import { Wordmark } from "@/components/site/logo";
+import { EngineeringTools } from "@/components/site/tools";
+import { ProductsPanel } from "@/components/site/products";
+import { InstallApp } from "@/components/site/install";
+import { ShopAccount } from "@/components/site/shop-account";
+import { SignedIn, UserButton } from "@/lib/auth/gates";
 import { touchVisitors } from "@/lib/visitors";
 import {
   ABOUT_CLOSE,
@@ -72,7 +77,7 @@ function radioSrc(stream: string) {
   return `/api/radio?u=${encodeURIComponent(stream)}`;
 }
 
-function SiteRadio() {
+export function SiteRadio() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const hlsRef = useRef<Hls | null>(null);
   const [stationId, setStationId] = useState<(typeof RADIO)[number]["id"] | null>(null);
@@ -189,10 +194,11 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-export function HomePage() {
-  const [deskId, setDeskId] = useState<DeskId>("engineering");
+export function HomePage({ section }: { section?: DeskId }) {
   const [filter, setFilter] = useState<(typeof SECTOR_FILTERS)[number]>("All");
-  const [service, setService] = useState<string>(DESKS[0].items[0].title);
+  const [service, setService] = useState<string>(
+    (DESKS.find((item) => item.id === section) ?? DESKS[0]).items[0].title,
+  );
   const [client, setClient] = useState<string>(DEPARTMENTS[2].title);
   const [name, setName] = useState("");
   const [organisation, setOrganisation] = useState("");
@@ -214,7 +220,9 @@ export function HomePage() {
       .catch(() => setVisitors(5000));
   }, []);
 
-  const desk = DESKS.find((item) => item.id === deskId) ?? DESKS[0];
+  const desk = DESKS.find((item) => item.id === section) ?? DESKS[0];
+  const showingTools = section === "tools";
+  const showingProducts = section === "products";
 
   const composed = useMemo(
     () =>
@@ -242,21 +250,6 @@ export function HomePage() {
   function chooseService(title: string) {
     setService(title);
     setSaved(null);
-  }
-
-  function scrollToId(event: { preventDefault: () => void }, href: string) {
-    const el = document.getElementById(href.slice(1));
-    if (!el) return;
-    event.preventDefault();
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function openDesk(id: DeskId) {
-    const next = DESKS.find((item) => item.id === id) ?? DESKS[0];
-    setDeskId(next.id);
-    setService(next.items[0].title);
-    setSaved(null);
-    document.getElementById("services")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function validate() {
@@ -371,19 +364,27 @@ export function HomePage() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-line/80 bg-card/95 backdrop-blur-md">
-        <p className="bg-navy px-4 py-1.5 text-center text-xs tracking-wide text-on-navy">
-          <span className="font-semibold text-gold">{visitors.toLocaleString("en-IN")}</span>
-          <span className="text-on-navy/80"> visitors</span>
+        <p className="flex items-center justify-between gap-3 bg-navy px-4 py-1.5 text-xs text-on-navy">
+          <span className="shrink-0 whitespace-nowrap">
+            <span className="font-semibold text-gold">{visitors.toLocaleString("en-IN")}</span>
+            <span className="text-on-navy/80"> visitors</span>
+          </span>
+          <span className="flex items-center gap-3">
+            <ShopAccount />
+            <SignedIn>
+              <UserButton />
+            </SignedIn>
+            <InstallApp />
+          </span>
         </p>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <a href="#top" aria-label="Nirmata Group home">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-4 sm:py-3">
+          <a href="/" aria-label="Nirmata Group home">
             <Wordmark />
           </a>
           <div className="flex items-center gap-2">
             <SiteRadio />
             <a
-              href="#contact"
-              onClick={(event) => scrollToId(event, "#contact")}
+              href="/#contact"
               className="hidden rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-on-navy transition hover:bg-navy-deep sm:inline-flex"
             >
               Request a proposal
@@ -391,35 +392,40 @@ export function HomePage() {
           </div>
         </div>
         <nav aria-label="Service desks">
-          <div className="mx-auto grid max-w-6xl grid-cols-3" role="tablist">
+          <div className="mx-auto flex max-w-6xl overflow-x-auto sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
             {NAV.map((item) => {
-              const active = deskId === item.id;
+              const active = section === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${item.id}`}
-                  aria-selected={active}
-                  aria-controls="services"
-                  onClick={() => openDesk(item.id)}
-                  className={`border-t px-2 py-3 text-center text-xs font-semibold leading-tight transition sm:text-sm ${
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex shrink-0 items-center justify-center whitespace-nowrap border-t px-3 py-3 text-center text-xs font-semibold leading-tight transition sm:shrink sm:whitespace-normal sm:px-2 sm:text-sm ${
                     active
                       ? "border-gold bg-navy text-on-navy"
                       : "border-line text-navy hover:bg-paper"
                   }`}
                 >
-                  {item.label}
-                </button>
+                  <span className="sm:hidden">{item.short}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
+                </a>
               );
             })}
+            <a
+              href="/infrasuite"
+              className="flex shrink-0 items-center justify-center whitespace-nowrap border-t border-line px-3 py-3 text-center text-xs font-semibold leading-tight text-navy transition hover:bg-paper sm:shrink sm:whitespace-normal sm:px-2 sm:text-sm"
+            >
+              InfraSuite
+            </a>
           </div>
         </nav>
       </header>
 
       <main id="main">
+        {section ? null : (
+        <>
         <section id="top" className="relative overflow-hidden">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-12 lg:grid-cols-2 lg:pb-16 lg:pt-16">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-8 lg:grid-cols-2 lg:gap-10 lg:pb-16 lg:pt-16">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
@@ -428,7 +434,7 @@ export function HomePage() {
               <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-navy">
                 Engineer · Build · Consult · Develop
               </p>
-              <h1 className="mt-3 font-display text-4xl font-semibold leading-tight text-navy sm:text-5xl lg:text-6xl">
+              <h1 className="mt-3 font-display text-3xl font-semibold leading-tight text-navy sm:text-5xl lg:text-6xl">
                 A trusted partner for{" "}
                 <span className="text-gold-ink">infrastructure & construction</span> solutions
               </h1>
@@ -438,27 +444,25 @@ export function HomePage() {
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="#contact"
-                  onClick={(event) => scrollToId(event, "#contact")}
+                  href="/#contact"
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-navy px-5 py-3 text-sm font-semibold text-on-navy transition hover:bg-navy-deep"
                 >
                   Request a proposal
                   <ArrowRight className="h-4 w-4" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => openDesk("construction")}
+                <a
+                  href="/construction"
                   className="inline-flex items-center justify-center rounded-md border border-navy/20 bg-card px-5 py-3 text-sm font-semibold text-navy transition hover:border-navy/50"
                 >
                   Construction services
-                </button>
+                </a>
               </div>
               <div className="mt-8 grid grid-cols-3 gap-3 border-t border-line pt-6">
                 {DESKS.map((item) => (
-                  <button key={item.id} type="button" onClick={() => openDesk(item.id)} className="text-left">
+                  <a key={item.id} href={`/${item.id}`} className="text-left">
                     <span className="text-xs uppercase tracking-wide text-muted">{item.short}</span>
                     <span className="mt-1 block font-display text-2xl font-semibold text-navy">{item.items.length}</span>
-                  </button>
+                  </a>
                 ))}
               </div>
               <p className="mt-6 text-sm text-muted">
@@ -478,8 +482,12 @@ export function HomePage() {
             <figure className="relative">
               <div className="overflow-hidden rounded-lg border border-line bg-navy shadow-xl">
                 <img
-                  src="/photos/hero-site.jpg"
+                  src="/photos/display/hero-site.jpg"
                   alt="Nirmata Group engineer, contractor and workers on a building site"
+                  width={960}
+                  height={540}
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
                 <figcaption className="flex items-center justify-between gap-4 bg-navy px-4 py-3 text-sm text-on-navy">
@@ -491,7 +499,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="about" className="mx-auto max-w-6xl px-4 py-16 lg:py-20">
+        <section id="about" className="mx-auto max-w-6xl px-4 py-10 sm:py-16 lg:py-20">
           <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">About us</p>
           <h2 className="mt-2 max-w-3xl font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">
             {ABOUT_CLOSE}
@@ -513,7 +521,7 @@ export function HomePage() {
                   height={1600}
                   loading="lazy"
                   decoding="async"
-                  className="h-80 w-full object-cover object-top sm:h-96"
+                  className="h-auto w-full object-contain md:h-96 md:object-cover md:object-top"
                 />
                 <div className="p-5">
                   <h3 className="font-display text-xl font-semibold text-navy">{role.title}</h3>
@@ -539,14 +547,30 @@ export function HomePage() {
             </article>
           </div>
         </section>
+        </>
+        )}
 
-        <section id="services" className="scroll-mt-28 border-b border-line bg-card" aria-labelledby="desk-heading">
-          <div className="mx-auto max-w-6xl px-4 py-16 lg:py-20">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">{desk.short}</p>
+        {section ? (
+        <section id="services" className="border-b border-line bg-card" aria-labelledby="desk-heading">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:py-16 lg:py-20">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">
+              {showingProducts ? "Nirmata Groups" : showingTools ? "Tools" : desk.short}
+            </p>
             <h2 id="desk-heading" className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
-              {desk.label}
+              {showingProducts ? "SAKHI Products" : showingTools ? "Engineering Tools" : desk.label}
             </h2>
-            <p className="mt-3 max-w-2xl text-muted">{desk.lead}</p>
+            <p className="mt-3 max-w-2xl text-muted">
+              {showingProducts
+                ? "Five SAKHI groups: food, pooja, home essentials, personal care and eco-friendly products."
+                : showingTools
+                ? "Tap a tool. It opens in its own window."
+                : desk.lead}
+            </p>
+            {showingProducts ? (
+              <ProductsPanel />
+            ) : showingTools ? (
+              <EngineeringTools />
+            ) : (
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {desk.items.map((item) => {
                 const active = service === item.title;
@@ -576,7 +600,8 @@ export function HomePage() {
                 );
               })}
             </ul>
-            {desk.id === "construction" ? (
+            )}
+            {desk.id === "construction" && !showingTools && !showingProducts ? (
               <div className="mt-14">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                   <div>
@@ -606,7 +631,7 @@ export function HomePage() {
                     return (
                       <li key={sector.title}>
                         <article className="overflow-hidden rounded-lg border border-line bg-paper">
-                          <img src={sector.image} alt="" loading="lazy" className="h-44 w-full object-cover" />
+                          <img src={sector.image} alt="" width={960} height={640} loading="lazy" decoding="async" className="h-44 w-full object-cover" />
                           <div className="p-4">
                             <h4 className="font-display text-lg font-semibold text-navy">{sector.title}</h4>
                             <p className="mt-1 text-sm leading-relaxed text-muted">{sector.blurb}</p>
@@ -628,23 +653,33 @@ export function HomePage() {
                 </ul>
               </div>
             ) : null}
+            {showingTools ? null : (
             <div className="mt-10">
               <p className="text-sm font-semibold text-navy">
-                {desk.id === "legal" ? "Legal consultancy services" : "Construction related queries"}
+                {showingProducts
+                  ? "Product enquiries"
+                  : desk.id === "legal"
+                    ? "Legal consultancy services"
+                    : "Construction related queries"}
               </p>
               <ul className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                {(PHONE_LINES.find((line) =>
-                  desk.id === "legal" ? line.title.startsWith("Legal") : line.title.startsWith("Construction"),
-                )?.phones ?? []).map((item) => (
+                {(showingProducts
+                  ? PHONE_LINES.find((line) => line.title.startsWith("SAKHI"))?.phones
+                  : PHONE_LINES.find((line) =>
+                      desk.id === "legal" ? line.title.startsWith("Legal") : line.title.startsWith("Construction"),
+                    )?.phones
+                )?.map((item) => (
                   <li key={item.tel}>
                     <a
                       href={whatsappHref(
                         item.tel,
-                        `${
-                          PHONE_LINES.find((line) =>
-                            desk.id === "legal" ? line.title.startsWith("Legal") : line.title.startsWith("Construction"),
-                          )?.prompt
-                        } Service: ${service}.`,
+                        showingProducts
+                          ? "Hello Nirmata Group, please share the price of the SAKHI Home Products."
+                          : `${
+                              PHONE_LINES.find((line) =>
+                                desk.id === "legal" ? line.title.startsWith("Legal") : line.title.startsWith("Construction"),
+                              )?.prompt
+                            } Service: ${service}.`,
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -657,11 +692,14 @@ export function HomePage() {
                 ))}
               </ul>
             </div>
+            )}
           </div>
         </section>
+        ) : null}
 
-
-        <section id="why" className="mx-auto max-w-6xl px-4 py-16 lg:py-20" aria-labelledby="why-heading">
+        {section ? null : (
+        <>
+        <section id="why" className="mx-auto max-w-6xl px-4 py-10 sm:py-16 lg:py-20" aria-labelledby="why-heading">
           <h2 id="why-heading" className="font-display text-3xl font-semibold text-navy sm:text-4xl">
             Why choose Nirmata Group
           </h2>
@@ -683,7 +721,7 @@ export function HomePage() {
             <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
               {GALLERY.map((shot) => (
                 <li key={shot.label} className="overflow-hidden rounded-md">
-                  <img src={shot.src} alt={shot.label} loading="lazy" className="h-36 w-full object-cover md:h-44" />
+                  <img src={shot.src} alt={shot.label} width={960} height={640} loading="lazy" decoding="async" className="h-36 w-full object-cover md:h-44" />
                   <p className="bg-navy px-2 py-2 text-xs font-semibold text-on-navy">{shot.label}</p>
                 </li>
               ))}
@@ -691,7 +729,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="contact" className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-5 lg:py-20">
+        <section id="contact" className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:py-16 lg:grid-cols-5 lg:py-20">
           <div className="lg:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">Contact</p>
             <h2 className="mt-2 font-display text-3xl font-semibold text-navy">
@@ -884,6 +922,8 @@ export function HomePage() {
             </div>
           </div>
         </section>
+        </>
+        )}
       </main>
 
       <footer className="bg-navy text-on-navy">
